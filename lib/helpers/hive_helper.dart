@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+
 import '../models/favorite_book.dart';
 
 class HiveHelper {
@@ -10,7 +11,8 @@ class HiveHelper {
   Future<void> init() async {
     if (_initialized) return;
     await Hive.initFlutter();
-    if (!Hive.isAdapterRegistered(1)) Hive.registerAdapter(FavoriteBookAdapter());
+    if (!Hive.isAdapterRegistered(1))
+      Hive.registerAdapter(FavoriteBookAdapter());
     if (!Hive.isBoxOpen(boxName)) await Hive.openBox<FavoriteBook>(boxName);
     _initialized = true;
   }
@@ -20,7 +22,8 @@ class HiveHelper {
   Future<void> remove(String id) => box.delete(id);
 
   List<FavoriteBook> readAll() {
-    final values = box.values.toList()..sort((a, b) => a.judul.compareTo(b.judul));
+    final values = box.values.toList()
+      ..sort((a, b) => a.judul.compareTo(b.judul));
     return values;
   }
 }

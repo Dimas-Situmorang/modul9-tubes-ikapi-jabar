@@ -4,7 +4,12 @@ part 'favorite_book.g.dart';
 
 @HiveType(typeId: 1)
 class FavoriteBook extends HiveObject {
-  FavoriteBook({required this.id, required this.judul, required this.penerbit, required this.harga});
+  FavoriteBook({
+    required this.id,
+    required this.judul,
+    required this.penerbit,
+    required this.harga,
+  });
 
   @HiveField(0)
   late String id;
